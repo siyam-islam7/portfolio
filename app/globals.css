@@ -1,0 +1,121 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+/* All the site colors live here. Change a value once and the whole site updates. */
+@theme {
+  --color-ink: #050807; /* page background, almost black */
+  --color-forest: #0b1c14; /* dark green for cards and sections */
+  --color-leaf: #22c55e; /* main green */
+  --color-mint: #86efac; /* light green for highlights */
+  --color-mist: #e6f2ea; /* text color */
+
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-body: "Figtree", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem; /* keeps titles below the floating navbar */
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-mist);
+  font-family: var(--font-body);
+}
+
+/* Faint green grid behind the hero, fading out toward the edges */
+.grid-bg {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-leaf) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-leaf) 9%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black 25%, transparent 72%);
+}
+
+/* Green text that slowly shimmers */
+.text-shimmer {
+  background: linear-gradient(90deg, var(--color-leaf), var(--color-mint), var(--color-leaf));
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* The green border around the photo keeps turning */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.spin-border {
+  background: conic-gradient(
+    from var(--angle),
+    transparent 0%,
+    var(--color-leaf) 25%,
+    transparent 50%,
+    var(--color-mint) 75%,
+    transparent 100%
+  );
+  animation: angle 6s linear infinite;
+}
+
+@keyframes angle {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* Photo floats up and down */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Glow behind the photo breathes */
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.glow {
+  animation: glow 5s ease-in-out infinite;
+}
+
+/* People who turned off motion on their device get a still page */
+@media (prefers-reduced-motion: reduce) {
+  .text-shimmer,
+  .spin-border,
+  .float,
+  .glow {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
