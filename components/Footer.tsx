@@ -1,3 +1,4 @@
+import CurrentYear from "./CurrentYear";
 const links = [
   { label: "Home", href: "#home" },
   { label: "Skills", href: "#skills" },
@@ -71,7 +72,7 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="border-t border-[var(--footer-border)]">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-4 text-xs text-[var(--muted)] sm:flex-row">
-          <p>© {new Date().getFullYear()} Siyam. All rights reserved.</p>
+          <p>© <CurrentYear /> Siyam. All rights reserved.</p>
           <a href="#home" className="transition-colors hover:text-[var(--accent)]">
             Back to top ↑
           </a>
