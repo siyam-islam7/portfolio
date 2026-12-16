@@ -28,10 +28,10 @@ export default function Skills() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionTitle>Skills</SectionTitle>
 
-        <div className="grid gap-x-16 gap-y-7 md:grid-cols-2">
+        <div className="grid max-w-4xl gap-x-12 gap-y-6 md:grid-cols-2">
           {skills.map((skill, i) => (
             <div key={skill.name}>
-              <div className="mb-2 flex justify-between">
+              <div className="mb-2 flex justify-content-between text-sm font-medium text-mist/70">
                 <span className="font-medium">{skill.name}</span>
                 <span className="text-leaf">
                   <Counter to={skill.level} suffix="%" />

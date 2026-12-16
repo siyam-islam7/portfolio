@@ -25,11 +25,11 @@ export default function ContactForm() {
 
     try {
       // Sends the message to our own API route: src/app/api/contact/route.ts
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
+          const res = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
       const result = await res.json();
 
       if (!res.ok) throw new Error(result.error || "Something went wrong.");
